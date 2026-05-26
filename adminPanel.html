@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Don Macchiatos</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffe0c7, #ff9a54);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-box {
+            background: white;
+            width: 95%;
+            max-width: 420px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ff7b22;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 15px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 20px;
+            border: none;
+            background: #ff7b22;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        button.secondary {
+            background: #333;
+        }
+
+        .product-list {
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .product-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete {
+            color: red;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-box">
+        <h2>Admin Panel</h2>
+
+        <input type="text" id="name" placeholder="Product name">
+        <input type="number" id="price" placeholder="Price">
+        <input type="text" id="img" placeholder="Image path (e.g. image/coffee1.jpg)">
+
+        <button onclick="addProduct()">Add Product</button>
+        <button class="secondary" onclick="goToMenu()">Go to Menu</button>
+
+        <div class="product-list" id="productList"></div>
+    </div>
+    <script>
+        const STORAGE_KEY = "products";
+        let menuData = { products: [] };
+
+        /* Load from localStorage OR menu.json */
+        function loadProducts() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                menuData = JSON.parse(saved);
+                renderProducts();
+            } else {
+                fetch("data/menu.json")
+                    .then(res => res.json())
+                    .then(data => {
+                        menuData = data;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
+                        renderProducts();
+                    })
+                    .catch(err => console.error("JSON load error", err));
+            }
+        }
+
+        /* Add new product */
+        function addProduct() {
+            const name = document.getElementById("name").value.trim();
+            const price = document.getElementById("price").value;
+            const img = document.getElementById("img").value.trim();
+
+            if (!name || !price || !img) {
+                alert("Fill all fields");
+                return;
+            }
+
+            const product = {
+                itemId: Date.now(), // ✅ TIMESTAMP ID
+                name,
+                price: parseInt(price),
+                img,
+                available: true
+            };
+
+            menuData.products.push(product);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
+
+            document.getElementById("name").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("img").value = "";
+
+            renderProducts();
+            alert("✅ Product added");
+        }
+
+        /* Render product list */
+        function renderProducts() {
+            const list = document.getElementById("productList");
+            list.innerHTML = "";
+
+            if (!menuData.products.length) {
+                list.innerHTML = "<p>No products yet</p>";
+                return;
+            }
+
+            menuData.products.forEach((item, index) => {
+                list.innerHTML += `
+            <div class="product-item">
+                <span>${item.name} - ₱${item.price}</span>
+                <span class="delete" onclick="deleteProduct(${index})">✖</span>
+            </div>
+        `;
+            });
+        }
+
+        /* Delete product */
+        function deleteProduct(index) {
+            if (!confirm("Delete this product?")) return;
+
+            menuData.products.splice(index, 1);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
+            renderProducts();
+        }
+
+        /* Back to menu */
+        function goToMenu() {
+            window.location.href = "don.html";
+        }
+
+        loadProducts();
+    </script>
+
+
+    <!-- <script>
+    const STORAGE_KEY = "data/menu.json";
+    let menuItems = [];
+
+    function loadProducts() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        menuItems = saved ? JSON.parse(saved) : [];
+        renderProducts();
+    }
+
+    function addProduct() {
+        const name = document.getElementById("name").value.trim();
+        const price = document.getElementById("price").value;
+        const img = document.getElementById("img").value.trim();
+
+        if (!name || !price || !img) {
+            alert("Fill all fields");
+            return;
+        }
+
+        const product = {
+            itemId: Date.now(), // ✅ TIMESTAMP ID
+            name,
+            price: parseInt(price),
+            img
+        };
+
+        menuItems.push(product);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+
+        document.getElementById("name").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("img").value = "";
+
+        renderProducts();
+        alert("✅ Product added");
+    }
+
+    function renderProducts() {
+        const list = document.getElementById("productList");
+        list.innerHTML = "";
+
+        if (!menuItems.length) {
+            list.innerHTML = "<p>No products yet</p>";
+            return;
+        }
+
+        menuItems.forEach((item, index) => {
+            list.innerHTML += `
+                <div class="product-item">
+                    <span>${item.name} - ₱${item.price}</span>
+                    <span class="delete" onclick="deleteProduct(${index})">✖</span>
+                </div>
+            `;
+        });
+    }
+
+    function deleteProduct(index) {
+        if (!confirm("Delete this product?")) return;
+        menuItems.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+        renderProducts();
+    }
+
+    function goToMenu() {
+        window.location.href = "don.html"; // ✅ change if your menu file name is different
+    }
+
+    loadProducts();
+</script> -->
+
+</body>
+
+</html>

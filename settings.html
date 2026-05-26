@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Settings</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #ffead6, #f5a56f);
+        color: black;
+    }
+
+    .container {
+        width: 90%;
+        margin: 30px auto;
+    }
+
+    .back {
+        font-size: 30px;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .card {
+        background: #fff8f0;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+
+    .title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 15px;
+        font-size: 16px;
+        cursor: pointer;
+        background: white;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logout {
+        width: 100%;
+        padding: 15px;
+        background: #f39c6b;
+        border: none;
+        border-radius: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .screen {
+        display: none;
+        padding: 20px;
+        background: #fff8f0;
+        margin-top: 20px;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+        cursor: pointer;
+        margin-bottom: 15px;
+        font-size: 18px;
+        color: #444;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    .toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 10px 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="back" onclick="goBackMain()">←</div>
+
+    <h2>Account Settings</h2>
+
+    <div id="mainMenu" class="card">
+        <div class="title">My Account</div>
+
+        <button class="btn" onclick="openScreen('acc')">Account & Security</button>
+        <button class="btn" onclick="openScreen('lang')">Language</button>
+        <button class="btn" onclick="openScreen('chat')">Chat Settings</button>
+        <button class="btn" onclick="openScreen('notif')">Notifications</button>
+        <button class="btn" onclick="openScreen('privacy')">Privacy</button>
+        <button class="btn" onclick="openScreen('help')">Help Center</button>
+        <button class="btn" onclick="openScreen('about')">About</button>
+
+        <button class="logout" onclick="alert('Logged out!')">LOGOUT</button>
+    </div>
+
+    <!-- SCREENS -->
+
+    <!-- Account & Security -->
+    <div id="acc" class="screen">
+        <div class="back-btn" onclick="goBackMain()">← Back</div>
+        <h3>Account & Security</h3>
+        <label>Change Password:</label>
+        <input type="password" placeholder="Current password">
+        <input type="password" placeholder="New password">
+        <input type="password" placeholder="Confirm new password">
+        <button onclick="alert('Password updated!')">Update Password</button>
+
+        <hr>
+
+        <label>Two-Factor Authentication:</label>
+        <div class="toggle">
+            <span>Enable 2FA</span>
+            <input type="checkbox" onchange="alert(this.checked ? '2FA enabled' : '2FA disabled')">
+        </div>
+
+        <hr>
+
+        <button onclick="alert('Logged out of all devices!')">Log out of all devices</button>
+    </div>
+
+    <!-- Language -->
+    <div id="lang" class="screen">
+        <div class="back-btn" onclick="goBackMain()">← Back</div>
+        <h3>Language</h3>
+        <label>Select your preferred language:</label>
+        <select onchange="alert('Language set to ' + this.value)">
+            <option value="English">English</option>
+            <option value="Filipino">Filipino</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Japanese">Japanese</option>
+        </select>
+    </div>
+
+    <!-- Chat Settings -->
+    <div id="chat" class="screen">
+        <div class="back-btn" onclick="goBackMain()">← Back</div>
+        <h3>Chat Settings</h3>
+
+        <label>Theme:</label>
+        <select id="themeSelect" onchange="changeTheme(this.value)">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+        </select>
+
+        <label>Font Size:</label>
+        <select onchange="alert('Font size set to ' + this.value)">
+            <option>Small</option>
+            <option>Medium</option>
+            <option>Large</option>
+        </select>
+
+        <div class="toggle">
+            <span>Show timestamps</span>
+            <input type="checkbox" checked onchange="alert(this.checked ? 'Timestamps visible' : 'Timestamps hidden')">
+        </div>
+
+        <div class="toggle">
+            <span>Show read receipts</span>
+            <input type="checkbox" checked onchange="alert(this.checked ? 'Read receipts visible' : 'Read receipts hidden')">
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notif" class="screen">
+        <div class="back-btn" onclick="goBackMain()">← Back</div>
+        <h3>Notifications</h3>
+
+        <div class="toggle">
+            <span>Push notifications</span>
+            <input type="checkbox" checked onchange="alert(this.checked ? 'Push on' : 'Push off')">
+        </div>
+
+        <div class="toggle">
+            <span>Email notifications</span>
+            <input type="checkbox" checked onchange="alert(this.checked ? 'Email on' : 'Email off')">
+        </div>
+
+        <div class="toggle">
+            <span>SMS notifications</span>
+            <input type="checkbox" onchange="alert(this.checked ? 'SMS on' : 'SMS off')">
+        </div>
+    </div>
+
+    <!-- Privacy -->
+    <div id="privacy" class="screen">
+        <div class="back-btn" onclick="goBackMain()">← Back</div>
+        <h3>Privacy</h3>
+
+        <div class="toggle">
+            <span>Profile visibility</span>
+            <select onchange="alert('Profile visibility: ' + this.value)">
+                <option>Everyone</option>
+                <option>Friends</option>
+                <option>Only Me</option>
+            </select>
+        </div>
+
+        <div class="toggle">
+            <span>Blocked accounts</span>
+            <button onclick="alert('Showing blocked accounts')">View</button>
+        </div>
+    </div>
+
+    <!-- Help Center -->
+    <div id="help" class="screen">
+        <div class="back-btn" onclick="goBackMain()">← Back</div>
+        <h3>Help Center</h3>
+
+        <button onclick="alert('Opening FAQs...')">FAQs</button>
+        <button onclick="alert('Contacting support...')">Contact Support</button>
+        <button onclick="alert('Troubleshooting guide opened')">Troubleshooting</button>
+    </div>
+
+    <!-- About -->
+    <div id="about" class="screen">
+        <div class="back-btn" onclick="goBackMain()">← Back</div>
+        <h3>About</h3>
+        <p>App version: 1.0.0</p>
+        <p>Developer: Your Company</p>
+        <p>© 2025 All rights reserved</p>
+    </div>
+
+</div>
+
+<script>
+    function openScreen(screenID) {
+        document.getElementById("mainMenu").style.display = "none";
+        document.getElementById(screenID).style.display = "block";
+    }
+
+    function goBackMain() {
+        document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+        document.getElementById("mainMenu").style.display = "block";
+    }
+
+    function changeTheme(theme) {
+        if (theme === 'dark') {
+            document.body.style.background = 'linear-gradient(to bottom, #2c2c2c, #1a1a1a)';
+            document.body.style.color = 'white';
+            document.querySelectorAll('.card, .screen').forEach(el => {
+                el.style.background = '#333';
+                el.style.color = 'white';
+                el.style.boxShadow = '0 4px 10px rgba(0,0,0,0.5)';
+            });
+        } else {
+            document.body.style.background = 'linear-gradient(to bottom, #ffead6, #f5a56f)';
+            document.body.style.color = 'black';
+            document.querySelectorAll('.card, .screen').forEach(el => {
+                el.style.background = '#fff8f0';
+                el.style.color = 'black';
+                el.style.boxShadow = '0 4px 10px rgba(0,0,0,0.1)';
+            });
+        }
+    }
+        function goBackMain() { window.location.href = "index.html"; }
+</script>
+
+</body>
+</html>

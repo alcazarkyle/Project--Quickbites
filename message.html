@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+    }
+
+    .header {
+        background: linear-gradient(to bottom, #ffdfc8, #f5a56f);
+        padding: 25px;
+        border-bottom: 2px solid #e1b9a3;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .search-box {
+        margin-top: 15px;
+        background: white;
+        padding: 12px;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .search-box input {
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: 16px;
+    }
+
+    .messages {
+        background: #ffece5;
+        padding: 10px;
+        height: calc(100vh - 170px);
+        overflow-y: auto;
+    }
+
+    .msg-item {
+        display: flex;
+        align-items: center;
+        padding: 15px 10px;
+        border-bottom: 1px solid #d7c3bb;
+        cursor: pointer;
+    }
+
+    .msg-item img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        margin-right: 12px;
+    }
+
+    .msg-info {
+        flex: 1;
+    }
+
+    .msg-name {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    .msg-preview {
+        font-size: 14px;
+        color: #555;
+        margin-top: 3px;
+    }
+
+    .msg-time {
+        font-size: 13px;
+        color: #444;
+    }
+
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #f58332;
+        padding: 15px 0;
+        display: flex;
+        justify-content: space-around;
+        border-top-right-radius: 15px;
+        border-top-left-radius: 15px;
+    }
+
+    .nav-btn {
+        font-size: 18px;
+        color: rgb(16, 15, 15);
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Messages</h2>
+    <div class="search-box">
+        🔍 <input type="text" placeholder="Search...">
+    </div>
+</div>
+
+<div class="messages">
+
+    <div class="msg-item" onclick="openChat('09305019413')">
+        <img src="image/user2 copy.png" alt="User">
+        <div class="msg-info">
+            <div class="msg-name">09305019413</div>
+            <div class="msg-preview">Thank you ma'am!</div>
+        </div>
+        <div class="msg-time">4:33 PM</div>
+    </div>
+
+    <div class="msg-item" onclick="openChat('Jhon')">
+        <img src="image/user.png" alt="User">
+        <div class="msg-info">
+            <div class="msg-name">Jhon</div>
+            <div class="msg-preview">otw na po ma'am</div>
+        </div>
+        <div class="msg-time">8:40 PM</div>
+    </div>
+
+    <div class="msg-item" onclick="openChat('Tan Tan')">
+        <img src="image/user2 copy.png"User">
+        <div class="msg-info">
+            <div class="msg-name">Tan tan</div>
+            <div class="msg-preview">Please prepare exact amo...</div>
+        </div>
+        <div class="msg-time">11:30 AM</div>
+    </div>
+
+    <div class="msg-item" onclick="openChat('Micheal')">
+        <img src="image/user2 copy.png" alt="User">
+        <div class="msg-info">
+            <div class="msg-name">Micheal</div>
+            <div class="msg-preview">Thank you.</div>
+        </div>
+        <div class="msg-time">9:30 AM</div>
+    </div>
+
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-navonclick="window.location.href='message.html'>
+    <div class="nav-btn" onclick="goHome()">back </div>
+</div>
+
+<script>
+    function goHome() {
+        window.location.href = "index.html";
+    }
+
+    function gomessage() {
+        window.location.href = "message.html";
+    }
+
+    function openChat(user) {
+        // For now it shows an alert — replace with real chat page later
+        alert("Opening chat with: " + user);
+
+        // Real working version:
+        // window.location.href = "chat.html?user=" + user;
+    }
+</script>
+
+</body>
+</html>
+

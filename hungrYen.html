@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungrYen Menu</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(to bottom, #ffd9b3, #ffb27a);
+        }
+
+        /* TOP BAR */
+        #top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #search {
+            width: 75%;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #000;
+        }
+
+        #cartIcon {
+            width: 35px;
+            cursor: pointer;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .tabs button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: #ff8c3d;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tabs .active {
+            background: black;
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .title {
+            text-align: center;
+            background: black;
+            color: white;
+            width: fit-content;
+            margin: 15px auto;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 18px;
+        }
+
+        .menu-box {
+            width: 85%;
+            margin: auto;
+            background: #ffe5cc;
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .addBtn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px;
+            width: 80%;
+            background: #ff8c3d;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* MODALS */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-box {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .modal-box h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .modal-box ul {
+            padding-left: 20px;
+        }
+
+        .modal-box button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            background: #ff8c3d;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* PAYMENT FIELDS */
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .payment-option {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div id="top-bar">
+        <div class="icon" onclick="goBack()">←</div>
+        <input id="search" placeholder="Search menu">
+        <img src="cart.png" id="cartIcon" onclick="openCart()">
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button id="silogTab" class="active" onclick="showSection('silog')">Silog</button>
+        <button id="burgerTab" onclick="showSection('burger')">Burger</button>
+    </div>
+
+    <!-- SILOG -->
+    <div id="silog" class="section active">
+        <div class="title">SILOG MEALS</div>
+        <div class="menu-box">
+            <label class="item">Tocino Silog ₱95 <input type="checkbox" value="Tocino Silog|95"></label>
+            <label class="item">Chicksilog ₱90 <input type="checkbox" value="Chicksilog|90"></label>
+            <label class="item">Bangsilog ₱90 <input type="checkbox" value="Bangsilog|90"></label>
+            <label class="item">Budget Silog ₱70 <input type="checkbox" value="Budget Silog|70"></label>
+        </div>
+        <button class="addBtn" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <!-- BURGER -->
+    <div id="burger" class="section">
+        <div class="title">BURGER</div>
+        <div class="menu-box">
+            <label class="item">Double Yen Burger ₱59 <input type="checkbox" value="Double Yen Burger|59"></label>
+            <label class="item">Egg Burger ₱29 <input type="checkbox" value="Egg Burger|29"></label>
+            <label class="item">Budget Burger ₱25 <input type="checkbox" value="Budget Burger|25"></label>
+            <label class="item">Cheesy Burger ₱39 <input type="checkbox" value="Cheesy Burger|39"></label>
+        </div>
+        <button class="addBtn" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cartModal" class="modal">
+        <div class="modal-box">
+            <h3>Your Order</h3>
+            <ul id="cartList"></ul>
+            <p><strong>Total: ₱<span id="total">0</span></strong></p>
+            <button onclick="goPayment()">Checkout</button>
+            <button onclick="closeCart()" style="background:#333">Close</button>
+        </div>
+    </div>
+
+    <!-- PAYMENT & DELIVERY FORM -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-box">
+            <h3>Delivery & Payment</h3>
+
+            <input type="text" id="fullName" placeholder="NAME :">
+            <textarea id="address" rows="2" placeholder="EXACT LOCATION :"></textarea>
+            <input type="tel" id="phone" placeholder="CONTACT NO. :">
+
+            <label for="studentStatus">STUDENT OR NOT :</label>
+            <select id="studentStatus">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <h4>PAYMENT METHOD :</h4>
+            <div class="payment-option">
+                <label><input type="radio" name="pay" checked> CASH ON DELIVERY / COD</label>
+            </div>
+            <div class="payment-option">
+                <label><input type="radio" name="pay"> GCash</label>
+            </div>
+            <div class="payment-option">
+                <label><input type="radio" name="pay"> PayMaya</label>
+            </div>
+
+            <p><strong>OVERALL TOTAL = ₱<span id="overallTotal">0</span></strong></p>
+
+            <button onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function showSection(section) {
+            document.getElementById("silog").classList.remove("active");
+            document.getElementById("burger").classList.remove("active");
+            document.getElementById(section).classList.add("active");
+
+            document.getElementById("silogTab").classList.remove("active");
+            document.getElementById("burgerTab").classList.remove("active");
+            document.getElementById(section + "Tab").classList.add("active");
+        }
+        function goBack() { 
+            //alert("Back button clicked."); 
+            window.location.href='index.html';
+        }
+
+        function addToCart() {
+            let checked = document.querySelectorAll(".section.active input:checked");
+            if (!checked.length) {
+                alert("Select at least one item");
+                return;
+            }
+
+            checked.forEach(c => {
+                let [name, price] = c.value.split("|");
+                cart.push({ name, price: Number(price) });
+                c.checked = false;
+            });
+
+            alert("Added to cart ✅");
+        }
+
+        function openCart() {
+            if (!cart.length) {
+                alert("Cart is empty");
+                return;
+            }
+
+            let list = document.getElementById("cartList");
+            let total = 0;
+            list.innerHTML = "";
+
+            cart.forEach(i => {
+                total += i.price;
+                list.innerHTML += `<li>${i.name} - ₱${i.price}</li>`;
+            });
+
+            document.getElementById("total").innerText = total;
+            document.getElementById("cartModal").style.display = "flex";
+        }
+
+        function closeCart() {
+            document.getElementById("cartModal").style.display = "none";
+        }
+
+        function goPayment() {
+            if (!cart.length) {
+                alert("Cart is empty");
+                return;
+            }
+            closeCart();
+            document.getElementById("paymentModal").style.display = "flex";
+
+            // Set overall total
+            let total = cart.reduce((sum, i) => sum + i.price, 0);
+            document.getElementById("overallTotal").innerText = total;
+        }
+
+        function placeOrder() {
+            let name = document.getElementById("fullName").value.trim();
+            let address = document.getElementById("address").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let student = document.getElementById("studentStatus").value;
+            let payment = document.querySelector('input[name="pay"]:checked').parentNode.innerText;
+
+            if (!name || !address || !phone) {
+                alert("Please fill out all delivery details");
+                return;
+            }
+
+            let orderSummary = "ORDER SUMMARY:\n";
+            cart.forEach(item => orderSummary += `${item.name} - ₱${item.price}\n`);
+            let total = cart.reduce((sum, i) => sum + i.price, 0);
+            orderSummary += `OVERALL TOTAL = ₱${total}\n`;
+            orderSummary += `NAME: ${name}\nEXACT LOCATION: ${address}\nCONTACT NO.: ${phone}\nSTUDENT OR NOT: ${student}\nPAYMENT METHOD: ${payment}`;
+
+            alert("✅ Order placed successfully!\n\n" + orderSummary);
+
+            // Reset
+            cart = [];
+            document.getElementById("paymentModal").style.display = "none";
+            document.getElementById("fullName").value = "";
+            document.getElementById("address").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("studentStatus").value = "Yes";
+        }
+    </script>
+
+</body>
+
+</html>

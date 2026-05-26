@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>QuickBite App</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: #fff7f2;
+    overflow-x: hidden;
+}
+
+/* --- SPLASH SCREEN --- */
+#splashScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, 
+                rgba(255,255,255,0.8) 0%, 
+                rgba(255,171,120,1) 45%, 
+                rgba(235,130,63,1) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeOut 1s ease forwards;
+    animation-delay: 3s;
+}
+
+#splashLogo {
+    width: 150px;
+    margin-bottom: 15px;
+}
+
+#splashName {
+    font-size: 32px;
+    font-weight: 700;
+    color: black;
+    text-shadow: 0px 3px 6px rgba(0,0,0,0.3);
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* ---------- MAIN CONTENT ---------- */
+.container {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0;
+}
+
+.frame {
+    display: none;
+    text-align: center;
+}
+
+/* ---------------- LOGIN / SIGNUP STYLES ---------------- */
+.logoTitle {
+    font-size: 32px;
+    font-weight: 700;
+    color: #E45826;
+    margin-bottom: 25px;
+    margin-top: 20px;
+}
+
+.formBox {
+    width: 90%;
+    max-width: 350px;
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.inputField {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 10px 0;
+    border: 1px solid #ffb38a;
+    border-radius: 12px;
+    font-size: 15px;
+    background: #f6f4f4;
+    outline: none;
+}
+
+.button {
+    width: 50%;
+    background: linear-gradient(to right, #ff874a, #ff5b21);
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.button:hover {
+    transform: scale(1.03);
+}
+
+.switchLink {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.switchLink a {
+    color: #E45826;
+    font-weight: 600;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splashScreen">
+    <img id="splashLogo" src="logo.png" alt="Logo">  
+    <div id="splashName">QuickBite</div>
+</div>
+
+<!-- LOGIN + SIGNUP ONLY -->
+<div class="container" id="mainContent">
+
+    <!-- LOGIN FRAME -->
+    <div class="frame" id="loginFrame">
+        <div class="logoTitle">Welcome to QuickBite</div>
+        <div class="formBox">
+            <input type="text" class="inputField" placeholder="Enter Email or Username">
+            <input type="password" class="inputField" placeholder="Enter Password">
+            <button class="button" onclick="goToSignup()">Log In</button>
+            <div class="switchLink">
+                Don't have an account? 
+                <a href="#" onclick="goToSignup()">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP FRAME -->
+    <div class="frame" id="signupFrame">
+        <div class="logoTitle">Create Account</div>
+        <div class="formBox">
+            <input type="text" class="inputField" placeholder="Full Name">
+            <input type="text" class="inputField" placeholder="Email or Username">
+            <input type="password" class="inputField" placeholder="Create Password">
+            <button class="button" onclick="goToLogin()">Sign Up</button>
+            <div class="switchLink">
+                Already have an account?
+                <a href="#" onclick="goToLogin()">Log In</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Show main content after splash
+setTimeout(function() {
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("loginFrame").style.display = "block";
+}, 3200);
+
+function goToLogin() {
+    document.getElementById('signupFrame').style.display = 'none';
+    document.getElementById('loginFrame').style.display = 'block';
+}
+
+function goToSignup() {
+    document.getElementById('loginFrame').style.display = 'none';
+    document.getElementById('signupFrame').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

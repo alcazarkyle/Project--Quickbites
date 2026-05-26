@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seaside Cafe Menu</title>
+<style>
+body { margin:0; font-family:Arial; background:#fff7f2; }
+.header { background: linear-gradient(to bottom, #ffdfc8, #f5a56f); padding: 20px; display:flex; align-items:center; gap:10px; }
+.header h2 { margin:0; font-size:28px; }
+.menu-item { background:white; margin:15px; padding:15px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,.1); }
+.menu-item h3 { margin:0; font-size:20px; }
+.menu-item p { margin:5px 0; font-size:16px; }
+.menu-item button { padding:8px 15px; background:#f58332; border:none; border-radius:20px; color:white; cursor:pointer; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <span style="cursor:pointer;font-size:22px" onclick="goHome()">←</span>
+    <h2>Seaside Cafe Menu</h2>
+</div>
+
+<!-- MENU ITEMS -->
+<div class="menu-item">
+    <h3>Pork Silog</h3>
+    <p>₱70</p>
+    <button onclick="addToOrder('Pork Silog',70,'Seaside Cafe')">Add to Order</button>
+</div>
+
+<div class="menu-item">
+    <h3>Chicken Adobo</h3>
+    <p>₱75</p>
+    <button onclick="addToOrder('Chicken Adobo',75,'Seaside Cafe')">Add to Order</button>
+</div>
+
+<div class="menu-item">
+    <h3>Beef Tapa</h3>
+    <p>₱95</p>
+    <button onclick="addToOrder('Beef Tapa',95,'Seaside Cafe')">Add to Order</button>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = "index.html"; // Home page
+}
+
+function addToOrder(name, price, restaurant) {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push({ id: Date.now(), name, price, restaurant, status:"Preparing" });
+    localStorage.setItem("orders", JSON.stringify(orders));
+    alert("✅ Order added! Go to Orders page to view.");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #fde3d2, #f6b27e);
+        }
+
+        .header {
+            padding: 15px;
+        }
+
+        .searchBar {
+            background: white;
+            border-radius: 30px;
+            padding: 10px 15px;
+            display: flex;
+        }
+
+        .searchBar input {
+            border: none;
+            width: 100%;
+            outline: none;
+        }
+
+        .title {
+            padding: 0 15px;
+        }
+
+        .favorites {
+            padding: 10px;
+        }
+
+        .favoriteCard {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 10px;
+        }
+
+        .favoriteCard img {
+            width: 90px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .info {
+            flex: 1;
+            margin-left: 10px;
+        }
+
+        .heart {
+            font-size: 20px;
+            color: red;
+            cursor: pointer;
+        }
+
+        .back {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="back" onclick="location.href='index.html'">← Back to Home</button>
+
+    <div class="header">
+        <div class="searchBar">
+            🔍 <input type="text" placeholder="Search...">
+        </div>
+    </div>
+
+    <div class="title">
+        <h2>favorites</h2>
+    </div>
+
+    <div class="favorites" id="favoritesList"></div>
+
+    <script>
+        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+        const favoritesList = document.getElementById("favoritesList");
+
+        function renderFavorites() {
+            favoritesList.innerHTML = "";
+
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = "<p style='text-align:center;'>No favorites yet</p>";
+                return;
+            }
+
+            favorites.forEach(item => {
+                favoritesList.innerHTML += `
+            <div class="favoriteCard">
+                <img src="${item.img}">
+                <div class="info"><h4>${item.name}</h4></div>
+                <div class="heart" onclick="removeFavorite(${item.id})">❤️</div>
+            </div>
+        `;
+            });
+        }
+
+        function removeFavorite(id) {
+            favorites = favorites.filter(item => item.id !== id);
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+            renderFavorites();
+        }
+
+        renderFavorites();
+    </script>
+
+</body>
+
+</html>

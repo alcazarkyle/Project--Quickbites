@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Don Macchiatos Ordering</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffe0c7, #ff9a54);
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            justify-content: space-between;
+            background: #fff;
+        }
+
+        .search-bar input {
+            width: 200px;
+            padding: 10px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+        }
+
+        .icon {
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon:active {
+            transform: scale(0.9);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 22px;
+            color: #fff;
+            font-weight: bold;
+            background: #ff7b22;
+            width: 250px;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 20px;
+        }
+
+        /* MENU */
+        /* MENU GRID DEFAULT (Mobile: 2 items per row) */
+        .menuContainerGrid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            padding: 20px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: #333;
+            transition: 0.3ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .details {
+            padding: 15px;
+        }
+
+        .details h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .price {
+            color: #444;
+            margin-top: 5px;
+        }
+
+        .quantity {
+            width: 60px;
+            padding: 5px;
+            margin-top: 5px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .checkbox {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+
+        /* .heart {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .heart:active {
+            transform: scale(1.3);
+        } */
+
+        .titleRow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .titleRow h3 {
+            margin: 0;
+        }
+
+        .heart {
+            position: static;
+            /* override absolute */
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 30px;
+            background: #ff7b22;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .modal-box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            border-radius: 20px;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .modal-box h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .modal-box ul {
+            padding-left: 20px;
+        }
+
+        .modal-box li {
+            margin-bottom: 5px;
+        }
+
+        .modal-box button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            background: #ff7b22;
+            color: white;
+            cursor: pointer;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            border: 1px solid #ccc;
+        }
+
+        /* Tablet view (4 items per row) */
+        @media (min-width: 768px) {
+            .menuContainerGrid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Desktop view (5 items per row) */
+        @media (min-width: 1200px) {
+            .menuContainerGrid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .modal.show {
+            display: flex;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="icon" onclick="goBack()">←</div>
+        <div class="search-bar"><input id="searchInput" placeholder="Search..." oninput="filterMenu()" /></div>
+        <div class="icon" onclick="openCart()">🛒 (<span id="cartCount">0</span>)</div>
+    </div>
+
+<div class="title">PUNGKO PUNGKO KAKANIN</div>
+
+    <div id="menuContainer" class="menuContainerGrid"></div>
+
+    <button class="add-btn" onclick="goToCart()">Go to Cart</button>
+
+    <!-- CART MODAL -->
+    <div id="cartModal" class="modal">
+        <div class="modal-box">
+            <h3>Cart</h3>
+            <ul id="cartList"></ul>
+            <p><strong>Total: ₱<span id="cartTotal">0</span></strong></p>
+            <button onclick="openPayment()">Proceed to Payment</button>
+            <button onclick="closeCart()" style="background:#333">Close</button>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-box">
+            <h3>Delivery & Payment</h3>
+            <input type="text" id="fullName" placeholder="NAME :">
+            <input type="text" id="location" placeholder="EXACT LOCATION :">
+            <input type="tel" id="phone" placeholder="CONTACT NO. :">
+            <select id="student">
+                <option value="Yes">STUDENT OR NOT : Yes</option>
+                <option value="No">STUDENT OR NOT : No</option>
+            </select>
+            <h4>PAYMENT METHOD :</h4>
+            <select id="paymentMethod">
+                <option>Cash on Delivery / COD</option>
+                <option>GCash</option>
+                <option>PayMaya</option>
+            </select>
+            <p><strong>OVERALL TOTAL = ₱<span id="overallTotal">0</span></strong></p>
+            <button onclick="placeOrder()">Place Order</button>
+            <button onclick="closePayment()" style="background:#333">Close</button>
+        </div>
+    </div>
+
+    <!-- ORDER SUMMARY MODAL -->
+    <div id="orderModal" class="modal">
+        <div class="modal-box" style="max-width:500px;">
+            <h3>✅ Order Placed Successfully!</h3>
+            <pre id="orderDetails" style="white-space: pre-wrap; font-family: inherit;"></pre>
+            <button onclick="closeOrderModal()">OK</button>
+        </div>
+    </div>
+
+
+    <script>
+        // const menuItems = [
+        //     { name: "Caramel Macchiato", price: 50, img: "image/coffee1.jpg" },
+        //     { name: "Cookies & Cream", price: 50, img: "image/coffee2.jpg" },
+        //     { name: "Matcha", price: 45, img: "image/coffee8.jpg" },
+        //     { name: "Dark Chocolate", price: 45, img: "image/coffee6.jpg" },
+        //     { name: "strawberry", price: 45, img: "image/coffee4.jpg" },
+        //     { name: "ube caramel", price: 45, img: "image/coffee5.jpg" },
+        //     { name: "matcha-berry", price: 45, img: "image/coffee3.jpg" },
+        // ];
+
+        let menuItems = [];
+        let cart = [];
+
+        fetch("data/pungk_menu.json")
+            .then(res => res.json())
+            .then(data => {
+                menuItems = data.products;
+                renderMenu();
+            })
+            .catch(err => console.error("Menu load error:", err));
+
+
+        function renderMenu() {
+            const container = document.getElementById("menuContainer");
+            const search = document.getElementById("searchInput").value.toLowerCase();
+            container.innerHTML = "";
+            menuItems.forEach((item, index) => {
+                if (item.name.toLowerCase().includes(search)) {
+                    const cartItem = cart.find(i => i.itemId === item.itemId);
+                    const qty = cartItem ? cartItem.quantity : 1;
+                    container.innerHTML += `
+            <div class='menu-item'>
+                <img src='${item.img}' alt='${item.name}' />
+                <div class='details'>
+                    <div class="titleRow">
+                    <h3>${item.name}</h3>
+                        <span onclick="likeItem(this, 1, '${item.name}', '${item.img}')">♡</span>
+                    </div>
+
+                    <p class='price'>₱${item.price}</p>
+                    <label>Quantity: <input type='number' min='1' class='quantity' value='${qty}' onchange='updateQuantity(${index}, this.value)' /></label>
+                </div>
+                
+                <input type='checkbox' class='checkbox' onclick='toggleItem(${index}, this)' ${cartItem ? "checked" : ""}>
+            </div>`;
+                }
+            });
+            updateCartCount();
+        }
+
+        cart.push({
+            itemId: item.itemId,
+            name: item.name,
+            price: item.price,
+            quantity: 1
+        });
+
+
+        // function toggleItem(index, checkbox) {
+        //     const item = menuItems[index];
+        //     const exists = cart.find(i => i.name === item.name);
+        //     if (exists) {
+        //         cart = cart.filter(i => i.name !== item.name);
+        //         checkbox.checked = false;
+        //     } else {
+        //         cart.push({ ...item, quantity: 1 });
+        //         checkbox.checked = true;
+        //     }
+        //     renderMenu();
+        // }
+        function toggleItem(index, checkbox) {
+            const item = menuItems[index];
+            const exists = cart.find(i => i.itemId === item.itemId);
+
+            if (exists) {
+                cart = cart.filter(i => i.itemId !== item.itemId);
+                checkbox.checked = false;
+            } else {
+                cart.push({
+                    itemId: item.itemId,
+                    name: item.name,
+                    price: item.price,
+                    quantity: 1
+                });
+                checkbox.checked = true;
+            }
+            renderMenu();
+        }
+
+
+
+        function updateQuantity(index, qty) {
+            const item = menuItems[index];
+            const cartItem = cart.find(i => i.itemId === item.itemId);
+            if (cartItem) {
+                cartItem.quantity = parseInt(qty);
+                updateCartCount();
+            }
+        }
+
+        function likeItem(el, id, name, img) {
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+            const isLiked = el.textContent === "♡";
+
+            if (isLiked) {
+                // ADD to favorites
+                favorites.push({
+                    id: id,
+                    name: name,
+                    img: img
+                });
+                el.textContent = "❤️";
+            } else {
+                // REMOVE from favorites
+                favorites = favorites.filter(item => item.id !== id);
+                el.textContent = "♡";
+            }
+
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+        }
+
+        function updateCartCount() {
+            let totalQty = cart.reduce((sum, i) => sum + i.quantity, 0);
+            document.getElementById("cartCount").innerText = totalQty;
+        }
+
+        function goBack() {
+            //alert("Back button clicked."); 
+            window.location.href = 'index.html';
+        }
+
+        function openCart() {
+            if (!cart.length) return alert("Cart is empty");
+            const list = document.getElementById("cartList");
+            let total = 0;
+            list.innerHTML = "";
+            cart.forEach(i => {
+                list.innerHTML += `<li>${i.name} x ${i.quantity} - ₱${i.price * i.quantity}</li>`;
+                total += i.price * i.quantity;
+            });
+            document.getElementById("cartTotal").innerText = total;
+            document.getElementById("cartModal").style.display = "flex";
+        }
+
+        function closeCart() { document.getElementById("cartModal").style.display = "none"; }
+
+        function goToCart() { openCart(); }
+
+        function openPayment() {
+            closeCart();
+            if (!cart.length) return alert("Cart is empty");
+            let total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+            document.getElementById("overallTotal").innerText = total;
+            document.getElementById("paymentModal").style.display = "flex";
+        }
+
+        function closePayment() { document.getElementById("paymentModal").style.display = "none"; }
+
+        // function placeOrder() {
+        //     const name = document.getElementById("fullName").value;
+        //     const location = document.getElementById("location").value;
+        //     const phone = document.getElementById("phone").value;
+        //     const student = document.getElementById("student").value;
+        //     const payment = document.getElementById("paymentMethod").value;
+        //     const total = document.getElementById("overallTotal").innerText;
+
+        //     if (!name || !location || !phone) {
+        //         return alert("Please fill all fields");
+        //     }
+
+        //     let orderSummary = "ORDER SUMMARY:\n";
+        //     cart.forEach(i => orderSummary += `${i.name} x ${i.quantity} - ₱${i.price * i.quantity}\n`);
+        //     orderSummary += `OVERALL TOTAL = ₱${total}\nNAME: ${name}\nLOCATION: ${location}\nCONTACT: ${phone}\nSTUDENT: ${student}\nPAYMENT: ${payment}`;
+
+        //     alert("✅ Order placed successfully!\n\n" + orderSummary);
+
+        //     cart = [];
+        //     closePayment();
+        //     renderMenu();
+        // }
+
+        // function filterMenu() { renderMenu(); }
+
+        // renderMenu();
+
+        function placeOrder() {
+            const name = document.getElementById("fullName").value;
+            const location = document.getElementById("location").value;
+            const phone = document.getElementById("phone").value;
+            const student = document.getElementById("student").value;
+            const payment = document.getElementById("paymentMethod").value;
+            const total = document.getElementById("overallTotal").innerText;
+
+            if (!name || !location || !phone) {
+                return alert("Please fill all fields");
+            }
+
+            // Build order summary
+            let orderSummary = "";
+            cart.forEach(i => orderSummary += `${i.name} x ${i.quantity} - ₱${i.price * i.quantity}\n`);
+            orderSummary += `\nOVERALL TOTAL = ₱${total}\nNAME: ${name}\nLOCATION: ${location}\nCONTACT: ${phone}\nSTUDENT: ${student}\nPAYMENT: ${payment}`;
+
+            // Show order modal
+            document.getElementById("orderDetails").innerText = orderSummary;
+            document.getElementById("orderModal").classList.add("show");
+
+            // Clear cart and close payment modal
+            cart = [];
+            closePayment();
+            renderMenu();
+        }
+
+        function closeOrderModal() {
+            document.getElementById("orderModal").classList.remove("show");
+        }
+
+    </script>
+</body>
+
+</html>

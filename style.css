@@ -1,0 +1,245 @@
+:root {
+    --default-background: linear-gradient(to right, #EF5D0A, #FFFFFF);
+    --div-color: #EF864C;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Poppins, Arial, Helvetica, sans-serif;
+    background: var(--default-background);
+    height: fit-content;
+    width: 100vw;
+    overflow-x: hidden;
+}
+
+div {
+    display: flex;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav-buttons {
+    font-weight: 600;
+}
+
+.nav-buttons:hover {
+    text-decoration: underline;
+}
+
+#header {
+    width: 100%;
+    height: 5rem;
+    background-color: white;
+    position: fixed;
+}
+
+#left-logo-container, #right-nav-container {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+}
+
+#left-logo-container {
+    /*background-color: yellowgreen;*/
+    padding-left: 3rem ;
+}
+
+#logo {
+    color: #EF5D0A;
+    font-weight: 600;
+}
+
+#right-nav-container {
+    /*background-color: yellow;*/
+    justify-content: flex-end;
+    gap: 3rem;
+    padding-right: 3rem;
+}
+
+#main {
+    width: 100%;
+    padding: 3rem;
+    padding-top: 8rem;
+    /*background-color: rgba(50, 50, 50, 1);*/
+    flex-direction: column;
+}
+
+#settings-button {
+    /*background-color: antiquewhite;*/
+    align-items: center;
+    gap: .5rem;
+    width: fit-content;
+}
+
+#search-and-cart-container {
+    /*background-color: rgb(25, 73, 114);*/
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+#search-bar {
+    background-color: white;
+    width: 40rem;
+    border-radius: 25px;
+    align-items: center;
+    padding-left: .5rem;
+}
+
+#search-icon {
+    padding: .5rem;
+}
+
+#search-box {
+    height: 100%;
+    padding: .5rem;
+    width: 100%;
+    background: none;
+    border: none;
+}
+
+#cart-icon {
+    height: 100%;
+}
+
+.section-margin-top {
+    /*background-color: beige;*/
+    width: 100%;
+    margin-top: 2rem;
+}
+
+#banner-img-container {
+    /*background-color: aqua;*/
+    gap: 1rem;
+    height: 15rem;
+}
+
+.banner-img {
+    background-color: gray;
+    height: 100%;
+    width: 100%;
+}
+
+.banner-img img {
+    object-fit: cover;
+    width: 100%;
+    border: 1px solid black;
+}
+
+#recommendations-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+    flex-direction: column;
+}
+
+.recommendations-cards {
+    flex-direction: column;
+    align-items: center;
+}
+
+#cards-container {
+    margin-top: 1rem;
+    justify-content: space-around;
+}
+
+.img-cards {
+    background-color: gray;
+    height: 10rem;
+    width: 10rem;
+}
+
+.img-cards img {
+    width: 100%;
+    object-fit: contain;
+    border: 1px solid black;
+}
+
+#restaurants-container {
+    flex-direction: column;
+    background-color: #EF864C;
+    border: 1px solid rgba(0, 0, 0, .5);
+    padding: 1rem;
+}
+
+#watermark {
+    position: fixed;
+    font-size: 10rem;
+    text-align: center;
+    color: rgba(0, 0, 0, .25);
+}
+
+#restaurants-banner {
+    background-color: white;
+    padding: .5rem 1.5rem .5rem 1.5rem;
+    border-radius: 5px;
+    width: fit-content;
+    margin: 0 0 1rem 1rem;
+}
+
+#restaurant-cards-container {
+    justify-content: space-evenly;
+    padding-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.restaurant-cards {
+    background-color: white;
+    width: 20rem;
+    height: 16rem;
+    padding: .5rem;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.restaurant-cards-img {
+    background-color: gray;
+    width: 100%;
+    height: 8rem;
+    border-radius: 10px;
+}
+
+.restaurant-cards-img img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.restaurant-info {
+    margin-top: .5rem;
+    flex-direction: column;
+}
+
+.restaurant-info h4 {
+    font-weight: 800;
+}
+
+.restaurant-info div {
+    align-items: center;
+    justify-content: center;
+    gap: .15rem;
+}
+
+.restaurant-info p {
+    font-size: .75rem;
+}
+
+.view-menu-button {
+    background-color: #EF864C;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: .5rem 1.5rem .5rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    margin-top: auto;
+}
